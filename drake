@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Vendas - Drake e os Monstrinhos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            color: #667eea;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        
+        .percentage {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .currency {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .cost-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .cost-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .cost-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cost-item label {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .cost-item input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .summary-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .summary-item label {
+            font-weight: 600;
+        }
+        
+        .summary-item .value {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .profit {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        .profit-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .profit.positive .profit-value {
+            color: #2ecc71;
+        }
+        
+        .profit.negative .profit-value {
+            color: #e74c3c;
+        }
+        
+        .breakeven {
+            background: #f39c12;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .note {
+            color: #666;
+            font-size: 12px;
+            margin-top: 5px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Controle de Vendas - Drake e os Monstrinhos</h1>
+        <p class="subtitle">Acompanhe as vendas e determine o ponto de lucro</p>
+        
+        <div class="section">
+            <div class="section-title">Vendas por Canal</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo de Venda</th>
+                        <th>Quantidade</th>
+                        <th>Valor da Venda (R$)</th>
+                        <th>Valor do Repasse (%)</th>
+                        <th>Total do Repasse (R$)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Amazon Digital</td>
+                        <td><input type="number" id="amazon_digital_qty" value="0" min="0"></td>
+                        <td class="currency">R$ 25,00</td>
+                        <td class="percentage">15%</td>
+                        <td class="currency" id="amazon_digital_total">R$ 0,00</td>
+                    </tr>
+                    <tr>
+                        <td>Amazon Físico</td>
+                        <td><input type="number" id="amazon_fisico_qty" value="0" min="0"></td>
+                        <td class="currency">R$ 65,00</td>
+                        <td class="percentage">15%</td>
+                        <td class="currency" id="amazon_fisico_total">R$ 0,00</td>
+                    </tr>
+                    <tr>
+                        <td>Editora Digital</td>
+                        <td><input type="number" id="editora_digital_qty" value="0" min="0"></td>
+                        <td class="currency">R$ 25,00</td>
+                        <td class="percentage" id="editora_digital_percent">30%</td>
+                        <td class="currency" id="editora_digital_total">R$ 0,00</td>
+                    </tr>
+                    <tr>
+                        <td>Editora Físico</td>
+                        <td><input type="number" id="editora_fisico_qty" value="0" min="0"></td>
+                        <td class="currency">R$ 65,00</td>
+                        <td class="percentage" id="editora_fisico_percent">30%</td>
+                        <td class="currency" id="editora_fisico_total">R$ 0,00</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="note">* Editora: 30% até 1.000 exemplares | 50% acima de 1.000 exemplares</p>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Custo da Operação</div>
+            <div class="cost-section">
+                <div class="cost-row">
+                    <div class="cost-item">
+                        <label for="custo_operacao">Custo Total da Operação (R$)</label>
+                        <input type="number" id="custo_operacao" value="0" min="0" step="0.01">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Resumo Financeiro</div>
+            <div class="summary">
+                <div class="summary-row">
+                    <div class="summary-item">
+                        <label>Total de Vendas (Repasse):</label>
+                        <span class="value" id="total_repasse">R$ 0,00</span>
+                    </div>
+                    <div class="summary-item">
+                        <label>Custo da Operação:</label>
+                        <span class="value" id="custo_display">R$ 0,00</span>
+                    </div>
+                </div>
+                
+                <div class="profit" id="profit-status">
+                    <label>Lucro/Prejuízo:</label>
+                    <div class="profit-value" id="lucro_value">R$ 0,00</div>
+                </div>
+                
+                <div class="breakeven" id="breakeven-info">
+                    Ponto de Equilíbrio: Você precisa de mais vendas para começar a lucrar
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const inputs = [
+            'amazon_digital_qty',
+            'amazon_fisico_qty',
+            'editora_digital_qty',
+            'editora_fisico_qty',
+            'custo_operacao'
+        ];
+        
+        inputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', calcular);
+        });
+        
+        function calcular() {
+            // Obter valores
+            const amazon_digital_qty = parseFloat(document.getElementById('amazon_digital_qty').value) || 0;
+            const amazon_fisico_qty = parseFloat(document.getElementById('amazon_fisico_qty').value) || 0;
+            const editora_digital_qty = parseFloat(document.getElementById('editora_digital_qty').value) || 0;
+            const editora_fisico_qty = parseFloat(document.getElementById('editora_fisico_qty').value) || 0;
+            const custo_operacao = parseFloat(document.getElementById('custo_operacao').value) || 0;
+            
+            // Preços
+            const preco_digital = 25;
+            const preco_fisico = 65;
+            
+            // Calcular totais com repasse
+            const amazon_digital_total = amazon_digital_qty * preco_digital * 0.15;
+            const amazon_fisico_total = amazon_fisico_qty * preco_fisico * 0.15;
+            
+            // Verificar se editora passou de 1000 exemplares
+            const total_editora = editora_digital_qty + editora_fisico_qty;
+            const percentual_editora = total_editora >= 1000 ? 0.50 : 0.30;
+            
+            const editora_digital_total = editora_digital_qty * preco_digital * percentual_editora;
+            const editora_fisico_total = editora_fisico_qty * preco_fisico * percentual_editora;
+            
+            // Total de repasse
+            const total_repasse = amazon_digital_total + amazon_fisico_total + editora_digital_total + editora_fisico_total;
+            
+            // Lucro/Prejuízo
+            const lucro = total_repasse - custo_operacao;
+            
+            // Atualizar percentuais na tabela
+            document.getElementById('editora_digital_percent').textContent = (percentual_editora * 100) + '%';
+            document.getElementById('editora_fisico_percent').textContent = (percentual_editora * 100) + '%';
+            
+            // Atualizar totais
+            document.getElementById('amazon_digital_total').textContent = 'R$ ' + amazon_digital_total.toFixed(2).replace('.', ',');
+            document.getElementById('amazon_fisico_total').textContent = 'R$ ' + amazon_fisico_total.toFixed(2).replace('.', ',');
+            document.getElementById('editora_digital_total').textContent = 'R$ ' + editora_digital_total.toFixed(2).replace('.', ',');
+            document.getElementById('editora_fisico_total').textContent = 'R$ ' + editora_fisico_total.toFixed(2).replace('.', ',');
+            
+            // Atualizar resumo
+            document.getElementById('total_repasse').textContent = 'R$ ' + total_repasse.toFixed(2).replace('.', ',');
+            document.getElementById('custo_display').textContent = 'R$ ' + custo_operacao.toFixed(2).replace('.', ',');
+            
+            // Atualizar lucro/prejuízo
+            const lucro_element = document.getElementById('lucro_value');
+            const profit_status = document.getElementById('profit-status');
+            lucro_element.textContent = 'R$ ' + lucro.toFixed(2).replace('.', ',');
+            
+            if (lucro > 0) {
+                profit_status.classList.remove('negative');
+                profit_status.classList.add('positive');
+            } else if (lucro < 0) {
+                profit_status.classList.remove('positive');
+                profit_status.classList.add('negative');
+            } else {
+                profit_status.classList.remove('positive', 'negative');
+            }
+            
+            // Calcular ponto de equilíbrio
+            calcularPontoEquilibrio(custo_operacao, total_repasse);
+        }
+        
+        function calcularPontoEquilibrio(custo, repasse) {
+            const breakeven_info = document.getElementById('breakeven-info');
+            
+            if (repasse >= custo) {
+                breakeven_info.textContent = '✓ Ponto de Equilíbrio Atingido! Você está lucrando!';
+                breakeven_info.style.background = '#27ae60';
+            } else {
+                const falta = custo - repasse;
+                breakeven_info.textContent = `Falta R$ ${falta.toFixed(2).replace('.', ',')} em vendas para atingir o ponto de equilíbrio`;
+                breakeven_info.style.background = '#e67e22';
+            }
+        }
+        
+        // Calcular na primeira carga
+        calcular();
+    </script>
+</body>
+</html>
